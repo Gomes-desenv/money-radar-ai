@@ -1,0 +1,19 @@
+{
+  "name": "Money Radar AI",
+  "short_name": "Money Radar",
+  "description": "Veja os caminhos possíveis até o seu objetivo financeiro — do melhor ao pior — com um raio-x de 90 segundos.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F6F1E6",
+  "theme_color": "#F6F1E6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

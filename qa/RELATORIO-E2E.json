@@ -1,0 +1,1422 @@
+{
+  "generated_at": "2026-12-21T09:56:20-03:00",
+  "duration_s": 207.7,
+  "base_url": "http://127.0.0.1:8000",
+  "app_state": "executavel",
+  "api_mode": "demo",
+  "health": {
+    "ok": true,
+    "aiConfigured": false,
+    "mode": "demo",
+    "demoAvailable": true
+  },
+  "server": "servidor iniciado pela QA com `npm run dev` (log em qa-artifacts/logs/server.log)",
+  "environment": {
+    "python": "3.12.10",
+    "node": "v26.15.0",
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "chrome_exists": true
+  },
+  "suite": {
+    "criteria_total": 58,
+    "criteria_implemented_nesta_rodada": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-04",
+      "A-05",
+      "A-06",
+      "A-07",
+      "L-01",
+      "L-02",
+      "L-03",
+      "L-04",
+      "L-05",
+      "L-06",
+      "L-07",
+      "M-01",
+      "M-02",
+      "M-03",
+      "M-04",
+      "M-05",
+      "M-06",
+      "M-07",
+      "M-08",
+      "M-09",
+      "M-10",
+      "P-01",
+      "P-02",
+      "P-03",
+      "P-04",
+      "P-05",
+      "PRO-01",
+      "PRO-02",
+      "PRO-03",
+      "PRO-04",
+      "R-1024",
+      "R-1280",
+      "R-1440",
+      "R-320",
+      "R-360",
+      "R-390",
+      "R-768",
+      "S-01",
+      "S-02",
+      "S-03",
+      "S-04",
+      "S-05",
+      "S-06",
+      "S-07",
+      "T-01",
+      "T-02",
+      "T-03",
+      "T-04",
+      "T-05",
+      "T-06",
+      "W-01",
+      "W-02",
+      "W-03",
+      "W-04",
+      "W-05"
+    ],
+    "criteria_pendentes_follow_up": []
+  },
+  "summary": {
+    "pass": 58,
+    "fail": 0,
+    "fail_blocked": 0,
+    "fail_confirmed": 0,
+    "total": 58
+  },
+  "results": [
+    {
+      "id": "T-01",
+      "category": "Técnico",
+      "priority": "P0",
+      "title": "npm test passa (contrato, snapshot, demo, API/leads)",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "pass=18, fail=0",
+        "✔ computeSnapshot trata corte como economia e à vista como impacto único (0.2597ms)",
+        "✔ validateInput rejeita vazios, negativos, texto e modo inválido (0.4629ms)",
+        "✔ redactSensitive remove CPF, cartão, telefone e e-mail antes da IA (0.1446ms)",
+        "✔ normalizeReport ordena rotas, força snapshot, aplica limites e disclaimer do servidor (6.1814ms)",
+        "✔ softenCopy suaviza termos alarmistas remanescentes sem inversões e passa no linter (2.4909ms)",
+        "✔ normalizeReport rejeita relatório incompleto, incoerente ou com termos proibidos (3.1347ms)",
+        "ℹ tests 18",
+        "ℹ suites 0",
+        "ℹ pass 18",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 280.2033"
+      ],
+      "evidence": [
+        "qa-artifacts/logs/npm-test.log"
+      ],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "T-02",
+      "category": "Técnico",
+      "priority": "P0",
+      "title": "npm run typecheck passa sem erros",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "arquivos .ts em src/: 21",
+        "> money-radar-ai@1.0.0 typecheck",
+        "> tsc --noEmit"
+      ],
+      "evidence": [
+        "qa-artifacts/logs/npm-run-typecheck.log"
+      ],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "T-03",
+      "category": "Técnico",
+      "priority": "P0",
+      "title": "npm run build passa e gera dist/",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "exit=0; dist/index.html=True; assets=True; arquivos=22"
+      ],
+      "evidence": [
+        "qa-artifacts/logs/npm-run-build.log"
+      ],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "T-04",
+      "category": "Técnico",
+      "priority": "P0",
+      "title": "Console limpo (sem pageerror, console.error ou falha de rede inesperada)",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "0 erros de console/página/rede inesperados; eventos esperados ignorados: console=1, http=1"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "T-05",
+      "category": "Técnico",
+      "priority": "P2",
+      "title": "README completo em pt-BR, sem Nexora",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "README com 13061 caracteres e seções obrigatórias"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "T-06",
+      "category": "Técnico",
+      "priority": "P2",
+      "title": "Prints finais em docs/screenshots (>=5 PNGs, sem nomes Nexora)",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "landing-desktop.png",
+        "mapa-completo.png",
+        "mapa-desktop.png",
+        "mobile-landing.png",
+        "mobile-mapa.png",
+        "mobile-painel.png",
+        "mobile-raio-x.png",
+        "painel-rota.png",
+        "plano-pro.png",
+        "raio-x-revisao.png",
+        "tablet-mapa.png"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "L-01",
+      "category": "Landing",
+      "priority": "P0",
+      "title": "Landing carrega; marca Money Radar AI; hero com CTAs 'Criar meu mapa grátis' e 'Ver mapa de exemplo'",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "header: Money Radar AI Como funciona O que a IA vê Privacidade Planos Dúvidas Criar meu mapa grátis",
+        "h1: Descubra o que acontece se você gastar assim."
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/01-landing-1440.png"
+      ],
+      "duration_ms": 1669,
+      "reproduction_steps": []
+    },
+    {
+      "id": "L-02",
+      "category": "Landing",
+      "priority": "P1",
+      "title": "Seções de valor: prévia do grafo, como funciona em 3 passos, o que a IA vê, comparativo melhor x pior, privacidade, FAQ, footer",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "FAQ: 7 perguntas em <details>",
+        "seções de valor localizadas; footer com aviso"
+      ],
+      "evidence": [],
+      "duration_ms": 15,
+      "reproduction_steps": []
+    },
+    {
+      "id": "L-03",
+      "category": "Landing",
+      "priority": "P1",
+      "title": "Planos Grátis x Pro, R$ 19,90/mês, aviso sem cobrança real; CTA de plano abre captura",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "modal aberto pelo CTA 'Quero o Pro'"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/01b-landing-modal-pro.png"
+      ],
+      "duration_ms": 3085,
+      "reproduction_steps": []
+    },
+    {
+      "id": "L-04",
+      "category": "Landing",
+      "priority": "P1",
+      "title": "Prévia do grafo na landing renderiza pixels não vazios e expõe interação",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "prévia canvas 572x438; pixels: desvio=22.45, cores=583, não-fundo=0.7632, média=232.34, escuros=0.001",
+        "interação: cursor=grab, pointer-events=auto, controles no contêiner=0"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/01c-landing-preview-grafo.png"
+      ],
+      "duration_ms": 1528,
+      "reproduction_steps": []
+    },
+    {
+      "id": "L-05",
+      "category": "Landing",
+      "priority": "P1",
+      "title": "Identidade visual: tema claro, Fraunces + Manrope locais, símbolo próprio, favicon, scrollbar estilizada",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "favicon: http://127.0.0.1:8000/favicon.svg (200, 1041 bytes)",
+        "theme-color: #F6F1E6",
+        "scrollbar: 7 regra(s) CSS; scrollbar-color root=rgb(196, 183, 159) rgb(241, 234, 220)",
+        "fundo body=rgb(246, 241, 230); fontes carregadas: ['fraunces variable', 'jetbrains mono variable', 'manrope variable']"
+      ],
+      "evidence": [],
+      "duration_ms": 812,
+      "reproduction_steps": []
+    },
+    {
+      "id": "L-06",
+      "category": "Landing",
+      "priority": "P2",
+      "title": "Metadados: title <=60 com marca, meta description 50-160, lang pt-BR",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "title (49): 'Money Radar AI — veja os caminhos antes de gastar'",
+        "description (149): 'Descubra o que acontece se você gastar assim: a IA lê seus números e desenha os caminhos até o seu objetivo, do melhor ao pior, com plano de'"
+      ],
+      "evidence": [],
+      "duration_ms": 17,
+      "reproduction_steps": []
+    },
+    {
+      "id": "L-07",
+      "category": "Landing",
+      "priority": "P2",
+      "title": "Recursos locais (zero hosts externos) e peso inicial <= 2,5 MB",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "transferência inicial: 1595163 bytes (1.60 MB) em 37 recursos; hosts={'127.0.0.1:8000': 36}",
+        "todos os recursos são da mesma origem"
+      ],
+      "evidence": [],
+      "duration_ms": 309,
+      "reproduction_steps": []
+    },
+    {
+      "id": "W-01",
+      "category": "Wizard",
+      "priority": "P0",
+      "title": "CTA abre wizard de 6 passos com progresso, Voltar e 'Usar exemplo completo'",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "indicador de progresso: texto=True, dom=True",
+        "wizard aberto via teclado; controles=3; 'Usar exemplo completo'"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/02-wizard-inicio.png"
+      ],
+      "duration_ms": 533,
+      "reproduction_steps": []
+    },
+    {
+      "id": "W-02",
+      "category": "Wizard",
+      "priority": "P0",
+      "title": "Preenchimento manual completo dos 6 passos com máscara BRL e avanço até a revisão",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "passos preenchidos: [1, 2, 3, 4, 5, 6]",
+        "valores lidos de volta: {\"goalTitle\": \"Quitar R$ 8.000 do cartão\", \"goalAmount\": \"R$ 8.000,00\", \"goalMonths\": \"12\", \"income\": \"R$ 4.200,00\", \"reserve\": \"R$ 600,00\", \"fixedCosts\": \"R$ 2.100,00\", \"variableSpending\": \"R$ 1.450,00\", \"debtPayments\": \"R$ 480,00\", \"scenarioTitle\": \"Parcelar um celular novo de R$ 3.600 em 10x\", \"scenarioAmount\": \"R$ 3.600,00\", \"scenarioMode\": \"radio:parcelado\", \"scenarioInstallments\": \"10\", \"notes\": \"Meu salário cai todo dia 5 e eu costumo usar o limite do cartão quando aperta no fim do mês.\"}"
+      ],
+      "evidence": [],
+      "duration_ms": 8951,
+      "reproduction_steps": []
+    },
+    {
+      "id": "W-03",
+      "category": "Wizard",
+      "priority": "P1",
+      "title": "Revisão: resumo em cartões, editar respostas, aviso de privacidade e botão 'Gerar meu mapa com IA'",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "resumo: objetivo presente=True; cartões com valores=6; editar=True"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/03-wizard-revisao.png"
+      ],
+      "duration_ms": 158,
+      "reproduction_steps": []
+    },
+    {
+      "id": "W-04",
+      "category": "Wizard",
+      "priority": "P0",
+      "title": "Geração: tela de carregamento com etapas, modo demo sinalizado, mapa abre em <=45s e salva localmente",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "status=ready; tempo=3.3s; via=manual; etapas=['lendo', 'investigando', 'cultivando', 'destacando']; overlay=True; erro_observado=False",
+        "tela final: title='Money Radar AI — veja os caminhos antes de gastar'; bigGraph=True; objetivo=True; meus=True; overlay=False",
+        "localStorage: chave 'moneyradar.v1.maps', 1 mapa(s), meta.mode=demo, planDone=0"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/04-mapa-1440.png"
+      ],
+      "duration_ms": 5402,
+      "reproduction_steps": []
+    },
+    {
+      "id": "W-05",
+      "category": "Wizard",
+      "priority": "P1",
+      "title": "Erro da API: mensagem visível + 'Tentar novamente' e retry recupera o mapa",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "requisições a /api/analyze interceptadas: 1; erro visível=True",
+        "mensagem de erro: 'O QUE ACONTECEU Falha simulada pela QA. Seus dados continuam preenchidos no raio-x — nada foi perdido. Tentar novamente Abrir mapa de exemplo'; botão: 'Tentar novamente'",
+        "após retry: status=ready, tempo=3.3s, bigGraph=True"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/w05-erro-api.png",
+        "qa-artifacts/screenshots/11b-w05-apos-retry.png"
+      ],
+      "duration_ms": 9440,
+      "reproduction_steps": [
+        "Abrir o wizard e usar o exemplo completo até a revisão",
+        "Interceptar POST /api/analyze com HTTP 502",
+        "Clicar em 'Gerar meu mapa com IA'",
+        "Conferir mensagem de erro e botão 'Tentar novamente'",
+        "Liberar a rota e clicar em 'Tentar novamente' até o mapa abrir"
+      ]
+    },
+    {
+      "id": "M-01",
+      "category": "Mapa",
+      "priority": "P0",
+      "title": "Cabeçalho do mapa: marca, pílula 'Objetivo: ...', Meus mapas, Novo teste e selo Pro",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "header (sticky): Money Radar AI OBJETIVO Quitar R$ 8 mil Meus mapas 1 Novo teste Seja Pro"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/04-mapa-1440.png"
+      ],
+      "duration_ms": 962,
+      "reproduction_steps": []
+    },
+    {
+      "id": "M-02",
+      "category": "Mapa",
+      "priority": "P0",
+      "title": "Palco do grafo: canvas visível, pixels não vazios, tema claro e área dominante no desktop",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "grafo canvas 846x534; aria='Mapa de caminhos até Quitar R$ 8 mil. Use as setas para navegar entre rotas e etapas, Enter para selecionar, mais e menos para zoom, zero para enquadrar e Escape para fechar o painel. Uma versão em lista está disponível no botão Lista.'; pixels: desvio=17.95, cores=538, não-fundo=0.7143, média=229.78, escuros=0.0001"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/04b-grafo-canvas.png"
+      ],
+      "duration_ms": 2046,
+      "reproduction_steps": []
+    },
+    {
+      "id": "M-03",
+      "category": "Mapa",
+      "priority": "P1",
+      "title": "Cabeçalho fixo e objetivo sempre visível após rolagem",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "cabeçalho fixo após rolagem: top=0, position=sticky, texto='Money Radar AI OBJETIVO Quitar R$ 8 mil Meus mapas 1 Novo teste Seja Pro'"
+      ],
+      "evidence": [],
+      "duration_ms": 2406,
+      "reproduction_steps": []
+    },
+    {
+      "id": "M-04",
+      "category": "Mapa",
+      "priority": "P0",
+      "title": "Selecionar rota/etapa abre painel com título, qualidade, pontuação, resumo, resultado, etapas, riscos e ações",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "painel aberto por 'Melhor 90 Ver Melhor caminho' (372x610 px; 970 chars)",
+        "campos verificados: título, qualidade, pontuação, resumo, resultado, etapas (3/3), riscos e ações; botões no painel=11"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/05-painel-rota-1440.png",
+        "qa-artifacts/screenshots/05b-painel-elemento.png"
+      ],
+      "duration_ms": 0,
+      "reproduction_steps": [
+        "Abrir o mapa gerado no desktop (1440)",
+        "Clicar no chip/rota 'Melhor caminho'",
+        "Conferir painel lateral com título, qualidade, pontuação, resumo, resultado, etapas, riscos e ações"
+      ]
+    },
+    {
+      "id": "M-05",
+      "category": "Mapa",
+      "priority": "P0",
+      "title": "Alternar Melhor caminho <-> Pior caminho no painel atualiza o conteúdo",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "clique em 'Pior Pior caminho (10/100)' abriu 'Manutenção do cenário atual' com pontuação 10",
+        "clique em 'Melhor Melhor caminho (90/100)' voltou a 'Foco total na dívida'"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/05c-painel-pior.png"
+      ],
+      "duration_ms": 0,
+      "reproduction_steps": [
+        "Com o painel do Melhor caminho aberto",
+        "Clicar em 'Ver pior caminho'",
+        "Conferir título/resultado do pior caminho",
+        "Clicar em 'Ver melhor caminho' e conferir retorno"
+      ]
+    },
+    {
+      "id": "M-06",
+      "category": "Mapa",
+      "priority": "P0",
+      "title": "Modo lista acessível: 4 rotas, 12 etapas, seleção por teclado e volta ao grafo",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "modo lista ativado por 'Lista'",
+        "conteúdo da lista: títulos/qualidades das 4 rotas; etapas 12/12",
+        "Enter em 'Ver este caminho no grafo' (balanced) abriu o painel e voltou ao grafo",
+        "grafo restaurado=True"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/06-modo-lista-1440.png",
+        "qa-artifacts/screenshots/06b-lista-teclado-painel.png"
+      ],
+      "duration_ms": 0,
+      "reproduction_steps": [
+        "No mapa, clicar em 'Lista'",
+        "Conferir as 4 rotas, qualidades e as 12 etapas",
+        "Focar 'Ver este caminho no grafo' de uma rota e pressionar Enter",
+        "Conferir que o painel abre e o grafo volta"
+      ]
+    },
+    {
+      "id": "M-07",
+      "category": "Mapa",
+      "priority": "P1",
+      "title": "Seções obrigatórias abaixo do palco presentes e preenchidas (insights, causas como hipóteses, cenário, comparação, pergunta, aviso)",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "conteúdo demo: insights 4/4, causas 3/3, cenário 4/4, comparação 3/3, plano 8/8"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/04d-mapa-completo-1440.png"
+      ],
+      "duration_ms": 5241,
+      "reproduction_steps": []
+    },
+    {
+      "id": "M-08",
+      "category": "Mapa",
+      "priority": "P1",
+      "title": "Controles de zoom (+/-/enquadrar, roda, duplo clique) existem e alteram a visualização sem erro",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "controles encontrados: {'in': 'Aumentar zoom Aumentar zoom (+)', 'out': 'Diminuir zoom Diminuir zoom (−)', 'fit': 'Enquadrar mapa Enquadrar (0)'}; botões do palco: ['melhor\\n90  ver melhor caminho', 'equilibrado\\n70  ver caminho equilibrado', 'arriscado\\n40  ver caminho arriscado', 'pior\\n10  ver pior caminho', 'aumentar zoom aumentar zoom (+)', 'diminuir zoom diminuir zoom (−)', 'enquadrar mapa enquadrar (0)', 'rever animacao do mapa rever animacao']",
+        "diff pixels: zoom-in={'mean_diff': 12.141, 'changed_frac': 0.16729}; roda(vs após zoom)={'mean_diff': 12.52, 'changed_frac': 0.17609}; roda(vs base)={'mean_diff': 14.252, 'changed_frac': 0.17507}; duplo clique(vs após zoom)={'mean_diff': 255.0, 'changed_frac': 1.0}; duplo clique(vs base)={'mean_diff': 255.0, 'changed_frac': 1.0}"
+      ],
+      "evidence": [],
+      "duration_ms": 7349,
+      "reproduction_steps": []
+    },
+    {
+      "id": "M-09",
+      "category": "Mapa",
+      "priority": "P2",
+      "title": "Exportar/PDF aciona impressão e 'Copiar resumo' copia texto útil sem dados sensíveis na URL",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "copiar resumo: 1995 caracteres via 'Copiar resumo Copiar resumo em texto (Pro)'",
+        "window.print() chamado 1x via 'Exportar / Imprimir Exportar ou imprimir o resumo (Pro)'"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/11-exportar-copiar.png"
+      ],
+      "duration_ms": 4117,
+      "reproduction_steps": [
+        "Com o mapa salvo e Pro ativo, clicar em 'Copiar resumo'",
+        "Conferir texto copiado e URL inalterada",
+        "Clicar em exportar/PDF e verificar chamada a window.print()"
+      ]
+    },
+    {
+      "id": "M-10",
+      "category": "Mapa",
+      "priority": "P2",
+      "title": "'Reavaliar meu mapa' abre o wizard com os dados anteriores preenchidos",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "wizard reabriu no passo 6 (Revisão) com os dados preenchidos; 'Editar objetivo' abriu o passo 1",
+        "wizard reaberto: goalTitle='Quitar R$ 8.000 do cartão'; goalAmount='R$ 8.000,00'; hash=#/raio-x"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/13-reavaliar-prefilled.png",
+        "qa-artifacts/screenshots/13b-reavaliar-editar-objetivo.png"
+      ],
+      "duration_ms": 5467,
+      "reproduction_steps": [
+        "Abrir um mapa salvo com dados preenchidos",
+        "Rolar até o fim e clicar em 'Reavaliar meu mapa'",
+        "Conferir que o wizard reabre preenchido (revisão) e que editar o objetivo mostra os valores anteriores"
+      ]
+    },
+    {
+      "id": "P-01",
+      "category": "Persistência",
+      "priority": "P0",
+      "title": "Plano de 30 dias: 6-8 tarefas com checkboxes; marcar persiste após reload",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "plano: 8 tarefas; nomes: ['Mapear gastos variáveis Anotar cada centav', 'Congelar o cartão Remover o cartão de apps', 'Cortar desperdícios Cancelar assinaturas n']",
+        "progresso antes={'nums': ['0 de 8', '0%'], 'ariaNow': '0', 'fill': 'width:0%'}; depois={'nums': ['2 de 8', '25%'], 'ariaNow': '2', 'fill': 'width: 25%;'}",
+        "estados do plano após reload: primeiros 4 = [True, True, False, False]",
+        "após reload: flag Pro local=True; indicador Pro visível=True"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/07-plano-1440.png",
+        "qa-artifacts/screenshots/07b-plano-secao.png"
+      ],
+      "duration_ms": 6596,
+      "reproduction_steps": [
+        "Rolar até 'Seu plano de 30 dias'",
+        "Marcar as duas primeiras tarefas",
+        "Recarregar a página (F5)",
+        "Verificar se o mapa voltou e as tarefas seguem marcadas"
+      ]
+    },
+    {
+      "id": "P-02",
+      "category": "Persistência",
+      "priority": "P1",
+      "title": "Restauração automática do último mapa ao recarregar, sem clique",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "após reload o último mapa abriu automaticamente, sem clique"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": [
+        "Gerar mapa e recarregar a página",
+        "Aguardar sem clicar: o mapa salvo deve abrir sozinho"
+      ]
+    },
+    {
+      "id": "P-03",
+      "category": "Persistência",
+      "priority": "P2",
+      "title": "Conclusão do plano: 100% + comemoração discreta e estado persistido",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "progresso final={'nums': ['8 de 8', '100%'], 'ariaNow': '8', 'fill': 'width: 100%;'}; comemoração detectada=True",
+        "conclusão do plano persistiu após novo reload"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/07c-plano-concluido-1440.png"
+      ],
+      "duration_ms": 6542,
+      "reproduction_steps": [
+        "Marcar todas as tarefas do plano de 30 dias",
+        "Verificar progresso 100% e mensagem de conclusão",
+        "Recarregar e conferir que todas seguem marcadas"
+      ]
+    },
+    {
+      "id": "P-04",
+      "category": "Persistência",
+      "priority": "P0",
+      "title": "Meus mapas: lista com objetivo, data, cenário, abrir e excluir",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "modal Meus mapas: 1 item(ns); abrir=1; excluir=1; texto='SEU HISTÓRICO NESTE NAVEGADOR\n\nMeus mapas\n\nAbra um mapa para continuar de onde parou. O progresso do plano de 30 dias fica salvo em cada um.'",
+        "Esc fechou modal=True; foco após Esc='Meus mapas 1'",
+        "abrir mapa salvo pelo modal funcionou (grafo visível)"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/08-meus-mapas-1440.png"
+      ],
+      "duration_ms": 4521,
+      "reproduction_steps": [
+        "No mapa, clicar em 'Meus mapas' no cabeçalho",
+        "Conferir objetivo, data, cenário, abrir e excluir",
+        "Pressionar Escape e conferir retorno de foco",
+        "Reabrir e clicar no mapa salvo"
+      ]
+    },
+    {
+      "id": "P-05",
+      "category": "Persistência",
+      "priority": "P2",
+      "title": "Excluir mapa em Meus mapas remove do histórico local",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "mapas no localStorage: antes=1, depois=0; hash=#/; UI atualizada=True"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/12-mapa-excluido.png"
+      ],
+      "duration_ms": 5540,
+      "reproduction_steps": [
+        "Abrir 'Meus mapas' em um contexto isolado",
+        "Clicar em excluir e confirmar",
+        "Conferir remoção do localStorage e estado vazio/landing"
+      ]
+    },
+    {
+      "id": "PRO-01",
+      "category": "Pro/Leads",
+      "priority": "P1",
+      "title": "Paywall suave: Grátis x Pro no mapa, bloqueio sem esconder grafo, 'Desbloquear tudo' abre modal",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "paywall: 4/5 benefícios citados; CTA 'Quero o Pro' abriu modal 560x868"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/09-modal-pro-1440.png"
+      ],
+      "duration_ms": 7337,
+      "reproduction_steps": []
+    },
+    {
+      "id": "PRO-02",
+      "category": "Pro/Leads",
+      "priority": "P1",
+      "title": "Modal Pro: benefícios, preço, aviso sem cobrança, e-mail rotulado, validação de e-mail inválido",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "e-mail inválido: erro visível=True; anunciável=True; POSTs extras=0; botão 'Quero minha vaga'",
+        "sem consentimento: erro visível=True (anunciável=True); POSTs extras=0; arquivo contém e-mail=False; botão 'Quero minha vaga'"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/09-modal-pro-1440.png"
+      ],
+      "duration_ms": 2490,
+      "reproduction_steps": []
+    },
+    {
+      "id": "PRO-03",
+      "category": "Pro/Leads",
+      "priority": "P0",
+      "title": "Lead: POST /api/leads 201, confirmação na UI, payload só email/goal/source, gravação local sanitizada",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "lead: POST /api/leads -> HTTP 201, body ok=True, payload keys=['consent', 'email', 'interest', 'source'], email=qa+e2e+20261221095408@exemplo.com",
+        "data/leads.jsonl: chave(s) no arquivo: ['consent', 'consentVersion', 'createdAt', 'email', 'id', 'interest', 'source']; interest='pro'; source='pro-modal'; consent=True; consentVersion='2026-12-21'",
+        "confirmação visível na UI; payload sem dados financeiros"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/09b-modal-pro-sucesso.png"
+      ],
+      "duration_ms": 1415,
+      "reproduction_steps": []
+    },
+    {
+      "id": "PRO-04",
+      "category": "Pro/Leads",
+      "priority": "P1",
+      "title": "Ativar modo Pro de demonstração local funciona, desbloqueia recursos e persiste após reload",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "ativação: clicou='Ativar demonstração Pro e explorar tudo'; indicador visível=True; flag local=True; chaves com pro=['moneyradar.v1.pro']",
+        "persistiu após reload (flag=True, visível=True)"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/10-pro-ativo-1440.png"
+      ],
+      "duration_ms": 2265,
+      "reproduction_steps": []
+    },
+    {
+      "id": "R-320",
+      "category": "Responsivo",
+      "priority": "P0",
+      "title": "320 px: landing e mapa sem overflow horizontal; header/objetivo/CTAs visíveis; painel cabe na viewport",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "landing 320x640: overflow topo=0px, fim=0px; CTA na 1ª dobra=2",
+        "mapa 320x640: overflow topo=0px, fim=0px; cabeçalho/objetivo visível=True",
+        "painel mobile em 320px: 17..303 (viewport 320px)",
+        "0 problemas de overflow/visibilidade nas duas telas"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/landing-320.png",
+        "qa-artifacts/screenshots/mapa-320.png",
+        "qa-artifacts/screenshots/mapa-320-painel.png"
+      ],
+      "duration_ms": 9444,
+      "reproduction_steps": [
+        "Abrir a landing em viewport 320x640 e rolar até o fim; medir overflow horizontal",
+        "Abrir #/mapa com o mapa salvo em 320x640 e rolar até o fim; medir overflow e cabeçalho",
+        "Em 320/390: abrir painel de rota e conferir limites na viewport"
+      ]
+    },
+    {
+      "id": "R-360",
+      "category": "Responsivo",
+      "priority": "P1",
+      "title": "360 px: landing e mapa sem overflow horizontal",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "landing 360x740: overflow topo=0px, fim=0px; CTA na 1ª dobra=2",
+        "mapa 360x740: overflow topo=0px, fim=0px; cabeçalho/objetivo visível=True",
+        "0 problemas de overflow/visibilidade nas duas telas"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/landing-360.png",
+        "qa-artifacts/screenshots/mapa-360.png"
+      ],
+      "duration_ms": 7226,
+      "reproduction_steps": [
+        "Abrir a landing em viewport 360x740 e rolar até o fim; medir overflow horizontal",
+        "Abrir #/mapa com o mapa salvo em 360x740 e rolar até o fim; medir overflow e cabeçalho",
+        "Em 320/390: abrir painel de rota e conferir limites na viewport"
+      ]
+    },
+    {
+      "id": "R-390",
+      "category": "Responsivo",
+      "priority": "P0",
+      "title": "390 px: landing e mapa sem overflow horizontal; painel mobile cabe na viewport",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "landing 390x844: overflow topo=0px, fim=0px; CTA na 1ª dobra=2",
+        "mapa 390x844: overflow topo=0px, fim=0px; cabeçalho/objetivo visível=True",
+        "painel mobile em 390px: 17..373 (viewport 390px)",
+        "0 problemas de overflow/visibilidade nas duas telas"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/landing-390.png",
+        "qa-artifacts/screenshots/mapa-390.png",
+        "qa-artifacts/screenshots/mapa-390-painel.png"
+      ],
+      "duration_ms": 9847,
+      "reproduction_steps": [
+        "Abrir a landing em viewport 390x844 e rolar até o fim; medir overflow horizontal",
+        "Abrir #/mapa com o mapa salvo em 390x844 e rolar até o fim; medir overflow e cabeçalho",
+        "Em 320/390: abrir painel de rota e conferir limites na viewport"
+      ]
+    },
+    {
+      "id": "R-768",
+      "category": "Responsivo",
+      "priority": "P1",
+      "title": "768 px: landing e mapa sem overflow horizontal",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "landing 768x1024: overflow topo=0px, fim=0px; CTA na 1ª dobra=3",
+        "mapa 768x1024: overflow topo=0px, fim=0px; cabeçalho/objetivo visível=True",
+        "0 problemas de overflow/visibilidade nas duas telas"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/landing-768.png",
+        "qa-artifacts/screenshots/mapa-768.png"
+      ],
+      "duration_ms": 7473,
+      "reproduction_steps": [
+        "Abrir a landing em viewport 768x1024 e rolar até o fim; medir overflow horizontal",
+        "Abrir #/mapa com o mapa salvo em 768x1024 e rolar até o fim; medir overflow e cabeçalho",
+        "Em 320/390: abrir painel de rota e conferir limites na viewport"
+      ]
+    },
+    {
+      "id": "R-1024",
+      "category": "Responsivo",
+      "priority": "P1",
+      "title": "1024 px: landing e mapa sem overflow horizontal",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "landing 1024x768: overflow topo=0px, fim=0px; CTA na 1ª dobra=3",
+        "mapa 1024x768: overflow topo=0px, fim=0px; cabeçalho/objetivo visível=True",
+        "0 problemas de overflow/visibilidade nas duas telas"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/landing-1024.png",
+        "qa-artifacts/screenshots/mapa-1024.png"
+      ],
+      "duration_ms": 7380,
+      "reproduction_steps": [
+        "Abrir a landing em viewport 1024x768 e rolar até o fim; medir overflow horizontal",
+        "Abrir #/mapa com o mapa salvo em 1024x768 e rolar até o fim; medir overflow e cabeçalho",
+        "Em 320/390: abrir painel de rota e conferir limites na viewport"
+      ]
+    },
+    {
+      "id": "R-1280",
+      "category": "Responsivo",
+      "priority": "P2",
+      "title": "1280 px: landing e mapa sem overflow horizontal",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "landing 1280x800: overflow topo=0px, fim=0px; CTA na 1ª dobra=3",
+        "mapa 1280x800: overflow topo=0px, fim=0px; cabeçalho/objetivo visível=True",
+        "0 problemas de overflow/visibilidade nas duas telas"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/landing-1280.png",
+        "qa-artifacts/screenshots/mapa-1280.png"
+      ],
+      "duration_ms": 7452,
+      "reproduction_steps": [
+        "Abrir a landing em viewport 1280x800 e rolar até o fim; medir overflow horizontal",
+        "Abrir #/mapa com o mapa salvo em 1280x800 e rolar até o fim; medir overflow e cabeçalho",
+        "Em 320/390: abrir painel de rota e conferir limites na viewport"
+      ]
+    },
+    {
+      "id": "R-1440",
+      "category": "Responsivo",
+      "priority": "P1",
+      "title": "1440 px: landing e mapa sem overflow horizontal; palco do grafo dominante",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "landing 1440x900: overflow topo=0px, fim=0px; CTA na 1ª dobra=4",
+        "mapa 1440x900: overflow topo=0px, fim=0px; cabeçalho/objetivo visível=True",
+        "0 problemas de overflow/visibilidade nas duas telas"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/landing-1440.png",
+        "qa-artifacts/screenshots/mapa-1440.png"
+      ],
+      "duration_ms": 8066,
+      "reproduction_steps": [
+        "Abrir a landing em viewport 1440x900 e rolar até o fim; medir overflow horizontal",
+        "Abrir #/mapa com o mapa salvo em 1440x900 e rolar até o fim; medir overflow e cabeçalho",
+        "Em 320/390: abrir painel de rota e conferir limites na viewport"
+      ]
+    },
+    {
+      "id": "A-01",
+      "category": "Acessibilidade",
+      "priority": "P1",
+      "title": "Estrutura semântica: lang pt-BR, 1 h1 visível, landmarks, imagens com alt, botões/links nomeados",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "lang=pt-BR; h1='Descubra o que acontece se você gastar assim.'; landmarks={'header': 18, 'main': 1, 'footer': 1, 'nav': 2}; imagens com alt; 0 interativos sem nome"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "A-02",
+      "category": "Acessibilidade",
+      "priority": "P1",
+      "title": "Formulários rotulados (wizard e modal Pro) e erros anunciáveis",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "controles auditados em: modal-pro, wizard-passo-1, wizard-passo-2, wizard-passo-3, wizard-passo-4, wizard-passo-5; nenhum sem rótulo; erro inválido anunciável=True"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "A-03",
+      "category": "Acessibilidade",
+      "priority": "P0",
+      "title": "Foco visível ao navegar por Tab na landing",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "14 elementos focados via Tab com outline/box-shadow visível: O Money Radar AI diz ond, Preciso conectar minha c, Os meus números ficam sa, A análise é feita por IA, O que vem no Grátis e o , Quanto custa o Pro? Exis, Os prazos e valores most, Criar meu mapa grátis"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "A-04",
+      "category": "Acessibilidade",
+      "priority": "P1",
+      "title": "Teclado: Tab+Enter abre wizard, modo lista opera com Enter/Espaço, Esc fecha modal e devolve foco",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "Tab+Enter abriu o wizard ('Criar meu mapa grátis', 11 Tabs); teclado na lista: Enter em 'Ver este caminho no grafo' (balanced) abriu o painel e voltou ao grafo; Esc fechou modal e devolveu foco ao gatilho"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "A-05",
+      "category": "Acessibilidade",
+      "priority": "P1",
+      "title": "Contraste AA (>=4,5:1 normal; >=3:1 grande) em textos/botões principais",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "320 elementos de texto medidos (landing+mapa); 0 falhas; 199 ignorados por gradiente/imagem/transparência (revisão manual nos prints)"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "A-06",
+      "category": "Acessibilidade",
+      "priority": "P1",
+      "title": "prefers-reduced-motion: sem animações longas, landing e mapa legíveis/operáveis",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "landing: reduce=True; long running=0; cssLong=0; h1 opacity=1",
+        "mapa: grafo renderizado; pixels: desvio=18.02, cores=533, não-fundo=0.715, média=229.74, escuros=0.0001",
+        "mapa: reduce=True; long running=0; cssLong=0; painel operável=True"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/reduced-motion-landing.png",
+        "qa-artifacts/screenshots/reduced-motion-mapa.png"
+      ],
+      "duration_ms": 7482,
+      "reproduction_steps": [
+        "Emular prefers-reduced-motion: reduce no Chrome",
+        "Abrir a landing e auditar animações em execução e legibilidade do h1",
+        "Abrir #/mapa, conferir grafo renderizado e painel operável sem animações longas"
+      ]
+    },
+    {
+      "id": "A-07",
+      "category": "Acessibilidade",
+      "priority": "P2",
+      "title": "Alvos de toque no mobile 390: CTAs primários >=44px, botões só ícone >=40x40",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "17 CTAs/botões de cabeçalho/ícones avaliados em 390px com toque (pointer coarse=True/True); todos >=44px (primários/cabeçalho) ou >=40x40 (ícones)"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "S-01",
+      "category": "Segurança/Conteúdo",
+      "priority": "P0",
+      "title": "Identidade limpa: sem Nexora/planner/openllm/vehicle-app em DOM, título, meta, HTML ou recursos; package name money-radar-ai",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "0 termos proibidos em DOM/título/meta/favicon/recursos/URL; package.json name='money-radar-ai'"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "S-02",
+      "category": "Segurança/Conteúdo",
+      "priority": "P1",
+      "title": "Copy honesta: sem depoimentos/prova fabricada, contadores falsos, urgência falsa, promessa de retorno ou emoji foguete",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "0 padrões de copy desonesta encontrados em landing + mapa (sem depoimentos, contadores, urgência, promessa de retorno ou 🚀)"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "S-03",
+      "category": "Segurança/Conteúdo",
+      "priority": "P1",
+      "title": "Aviso de educação financeira (footer e mapa) e causas como hipóteses, não diagnósticos",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "landing: aviso no footer presente; mapa: disclaimer presente=True; hipóteses: 'Lembrete: causas são hipóteses, não diagnósticos. Você conhece sua vida melhor do que qualquer algoritmo — use cada hipó'"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "S-04",
+      "category": "Segurança/Conteúdo",
+      "priority": "P1",
+      "title": "Privacidade na coleta: sem CPF/senha/cartão, sem checkout real, avisos no wizard e planos",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "controles auditados=26; nenhum campo pede CPF/senha/cartão/dados bancários; privacidade na landing e no wizard confirmadas; aviso de cobrança real presente"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "S-05",
+      "category": "Segurança/Conteúdo",
+      "priority": "P1",
+      "title": "Dados fora da URL/hash; rede só mesma origem e POSTs apenas para /api/analyze e /api/leads",
+      "status": "PASS",
+      "blocked": false,
+      "error": "",
+      "details": [
+        "URL final=http://127.0.0.1:8000/#/mapa; hosts externos=0; POSTs observados={'/api/analyze': 3, '/api/leads': 1}; nenhuma query string com dados financeiros"
+      ],
+      "evidence": [],
+      "duration_ms": 0,
+      "reproduction_steps": []
+    },
+    {
+      "id": "S-06",
+      "category": "Segurança/Conteúdo",
+      "priority": "P0",
+      "title": "XSS refletido em objetivo/notas não executa no wizard/revisão",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "XSS refletido neutralizado: window.__xss=None; img injetado=0; texto literal exibido=True",
+        "payloads testados em objetivo (<img onerror>) e notas (<script> + <img onerror>)"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/xss-revisao.png"
+      ],
+      "duration_ms": 11763,
+      "reproduction_steps": [
+        "Abrir o wizard em contexto limpo",
+        "Preencher objetivo com <img src=x onerror=...> e notas com <script> + <img onerror>",
+        "Avançar até a revisão",
+        "Verificar window.__xss, DOM injetado e texto escapado"
+      ]
+    },
+    {
+      "id": "S-07",
+      "category": "Segurança/Conteúdo",
+      "priority": "P0",
+      "title": "XSS armazenado em localStorage adulterado não executa e não injeta elementos",
+      "status": "PASS",
+      "blocked": true,
+      "error": "",
+      "details": [
+        "localStorage adulterado em 'moneyradar.v1.maps' (1 mapa[s]); após reload: status=ready, hash=#/mapa; texto literal exibido=True"
+      ],
+      "evidence": [
+        "qa-artifacts/screenshots/xss-armazenado.png"
+      ],
+      "duration_ms": 5036,
+      "reproduction_steps": [
+        "Abrir #/mapa em contexto isolado com localStorage salvo",
+        "Substituir textos do relatório por <img src=x onerror=...>",
+        "Recarregar a página",
+        "Verificar execução, DOM injetado e exibição escapada"
+      ]
+    }
+  ],
+  "artifacts": {
+    "screenshots": [
+      "qa-artifacts/screenshots/01-landing-1440.png",
+      "qa-artifacts/screenshots/01b-landing-modal-pro.png",
+      "qa-artifacts/screenshots/01c-landing-preview-grafo.png",
+      "qa-artifacts/screenshots/02-wizard-inicio.png",
+      "qa-artifacts/screenshots/02-wizard-passo1.png",
+      "qa-artifacts/screenshots/03-wizard-revisao.png",
+      "qa-artifacts/screenshots/04-mapa-1440.png",
+      "qa-artifacts/screenshots/04b-grafo-canvas.png",
+      "qa-artifacts/screenshots/04d-mapa-completo-1440.png",
+      "qa-artifacts/screenshots/zoom-base.png",
+      "qa-artifacts/screenshots/zoom-in.png",
+      "qa-artifacts/screenshots/zoom-roda.png",
+      "qa-artifacts/screenshots/zoom-duplo-clique.png",
+      "qa-artifacts/screenshots/05-painel-rota-1440.png",
+      "qa-artifacts/screenshots/05b-painel-elemento.png",
+      "qa-artifacts/screenshots/05c-painel-pior.png",
+      "qa-artifacts/screenshots/06-modo-lista-1440.png",
+      "qa-artifacts/screenshots/06b-lista-teclado-painel.png",
+      "qa-artifacts/screenshots/09-modal-pro-1440.png",
+      "qa-artifacts/screenshots/09b-modal-pro-sucesso.png",
+      "qa-artifacts/screenshots/10-pro-ativo-1440.png",
+      "qa-artifacts/screenshots/07-plano-1440.png",
+      "qa-artifacts/screenshots/07b-plano-secao.png",
+      "qa-artifacts/screenshots/07c-plano-concluido-1440.png",
+      "qa-artifacts/screenshots/11-exportar-copiar.png",
+      "qa-artifacts/screenshots/08-meus-mapas-1440.png",
+      "qa-artifacts/screenshots/13-reavaliar-prefilled.png",
+      "qa-artifacts/screenshots/13b-reavaliar-editar-objetivo.png",
+      "qa-artifacts/screenshots/12-confirmar-exclusao.png",
+      "qa-artifacts/screenshots/12-mapa-excluido.png",
+      "qa-artifacts/screenshots/w05-erro-api.png",
+      "qa-artifacts/screenshots/11b-w05-apos-retry.png",
+      "qa-artifacts/screenshots/xss-revisao.png",
+      "qa-artifacts/screenshots/xss-armazenado.png",
+      "qa-artifacts/screenshots/landing-320.png",
+      "qa-artifacts/screenshots/mapa-320.png",
+      "qa-artifacts/screenshots/mapa-320-painel.png",
+      "qa-artifacts/screenshots/landing-360.png",
+      "qa-artifacts/screenshots/mapa-360.png",
+      "qa-artifacts/screenshots/landing-390.png",
+      "qa-artifacts/screenshots/mapa-390.png",
+      "qa-artifacts/screenshots/mapa-390-painel.png",
+      "qa-artifacts/screenshots/landing-768.png",
+      "qa-artifacts/screenshots/mapa-768.png",
+      "qa-artifacts/screenshots/landing-1024.png",
+      "qa-artifacts/screenshots/mapa-1024.png",
+      "qa-artifacts/screenshots/landing-1280.png",
+      "qa-artifacts/screenshots/mapa-1280.png",
+      "qa-artifacts/screenshots/landing-1440.png",
+      "qa-artifacts/screenshots/mapa-1440.png",
+      "qa-artifacts/screenshots/reduced-motion-landing.png",
+      "qa-artifacts/screenshots/reduced-motion-mapa.png",
+      "qa-artifacts/screenshots/reduced-motion-grafo.png"
+    ],
+    "screenshots_dir": "qa-artifacts/screenshots",
+    "logs_dir": "qa-artifacts/logs"
+  },
+  "flow": {
+    "landing_bytes": 1595163,
+    "keyboard_open": true,
+    "keyboard_open_name": "Criar meu mapa grátis",
+    "keyboard_open_tabs": 11,
+    "wizard_opened": true,
+    "wizard_privacy_ok": true,
+    "review_has_edit": true,
+    "gen_first_status": "ready",
+    "used_example": false,
+    "gen_obs": {
+      "phrases": [
+        "lendo",
+        "investigando",
+        "cultivando",
+        "destacando"
+      ],
+      "loading": true,
+      "error": false,
+      "overlaySeen": false,
+      "scan": null
+    },
+    "generation_elapsed": 3.3,
+    "map_ready": true,
+    "demo_banner": true,
+    "storage_keys": [
+      "moneyradar.v1.active",
+      "moneyradar.v1.maps"
+    ],
+    "list_keyboard_ok": true,
+    "list_keyboard_note": "Enter em 'Ver este caminho no grafo' (balanced) abriu o painel e voltou ao grafo",
+    "pro_modal": {
+      "found": true,
+      "area": 486080,
+      "text": "Money Radar Pro\nVeja seu mapa até o fim\n\nO plano grátis mostra o mapa e o diagnóstico principal. O Pro transforma o caminho em rotina — e libera o aprofundamento de todas as rotas.\n\nPREÇO PREVISTO\nR$ 19,90/mês quando o Pro abrir · nesta versão não há cobrança real\n\nOBJETIVO DESTE MAPA\nQuitar R$ 8 mil\n\nAté 10 mapas por mês (uso justo)\nUm mapa para cada decisão: celular, carro, viagem, mudança de emprego — sem análise desperdiçada.\nAprofundamento de todos os caminhos\nRiscos, detalhes e ações de cada rota, não só do melhor caminho.\nPlano de 30 dias completo\nTodas as tarefas das 4 semanas, com progresso salvo e comemoração.\nComparação detalhada das 4 rotas\nNotas, resultados e riscos lado a lado para decidir com clareza.\nExportar e copiar resumo\nLeve o mapa impresso, em PDF ou em texto para conversar com quem você confia.\nQuer garantir sua vaga quando o Pro abrir?\nQuero minha vaga\nQuero receber o aviso de abertura do Pro no meu e-mail. Sem spam; posso pedir para sair quando quiser.\n\nUsamos seu e-mail apenas para avisar quando o Pro de verdade abrir. Sem spam; você pode pedir para sair quando quiser. Os dados financeiros do seu raio-x não entram nesse cadastro. Nesta versão não há cobrança real: nenhum pagamento será feito.\n\nOU EXPLORE POR DENTRO AGORA\nAtivar demonstração Pro\nLibera todos os recursos só neste navegador. Nenhum pagamento é feito e nenhum e-mail é enviado.\nAtivar demonstração",
+      "hasEmail": true,
+      "rect": {
+        "left": 440,
+        "top": 16,
+        "right": 1000,
+        "bottom": 884
+      },
+      "w": 560,
+      "h": 868
+    },
+    "pro_cta": "Quero o Pro",
+    "invalid_email_announced": true,
+    "consent_required_ok": true,
+    "consent_error_announced": true,
+    "consent_checked_before_submit": true,
+    "lead_email": "qa+e2e+20261221095408@exemplo.com",
+    "lead_status": 201,
+    "lead_payload_keys": [
+      "consent",
+      "email",
+      "interest",
+      "source"
+    ],
+    "pro_activated": true,
+    "pro_active_visible": true,
+    "pro_flag_storage": true,
+    "pro_act_name": "Ativar demonstração Pro e explorar tudo",
+    "reload_restore": {
+      "auto": true,
+      "status_final": "ready",
+      "via_click": false,
+      "ready": true
+    },
+    "plan_result": {
+      "toggled": [
+        true,
+        true
+      ],
+      "before": [
+        false,
+        false
+      ],
+      "progress_before": {
+        "nums": [
+          "0 de 8",
+          "0%"
+        ],
+        "ariaNow": "0",
+        "fill": "width:0%"
+      },
+      "progress_mid": {
+        "nums": [
+          "2 de 8",
+          "25%"
+        ],
+        "ariaNow": "2",
+        "fill": "width: 25%;"
+      },
+      "after_reload": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "pro_after_reload": {
+      "flag": true,
+      "visible": true
+    },
+    "copied_summary": "MONEY RADAR AI — RESUMO DO MAPA\nObjetivo: Quitar R$ 8 mil\nGerado em: 21 de dez de 2026, 09:53 (modo demonstração)\n\nVeredito: O ritmo atual precisa de ajustes para atingir o objetivo\nPara quitar a dívida em 12 meses, seriam necessários R$ 666,67 por mês. Com a sobra atual de R$ 170, falta um ajuste de R$ 496,67 mensais no seu orçamento.\nRadar: 45/100\n\nLEITURA RÁPIDA\n• Sobra mensal: R$ 170\n• Dívidas",
+    "escape_modal_ok": true,
+    "escape_focus_return": true,
+    "mobile_panel_320": {
+      "ok": true,
+      "rect": {
+        "left": 17,
+        "top": 567,
+        "right": 303,
+        "bottom": 966
+      }
+    },
+    "mobile_panel_390": {
+      "ok": true,
+      "rect": {
+        "left": 17,
+        "top": 561,
+        "right": 373,
+        "bottom": 1034
+      }
+    },
+    "touch_media_landing": {
+      "coarse": true,
+      "fine": false,
+      "touch": 1,
+      "w": 390
+    },
+    "touch_media_mapa": {
+      "coarse": true,
+      "touch": 1,
+      "w": 390
+    }
+  },
+  "notes": [],
+  "console_errors_unexpected": [],
+  "http_errors_unexpected": [],
+  "expected_events_ignored": {
+    "console": 1,
+    "http": 1
+  },
+  "external_requests": []
+}

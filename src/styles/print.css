@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Relatório de impressão / PDF (window.print)
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #122320;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #app,
+  #boot,
+  .toast-region,
+  .modal-backdrop,
+  .skip-link {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  #print-root {
+    font-family: var(--font-ui);
+    font-size: 9.6pt;
+    line-height: 1.45;
+    color: #122320;
+  }
+
+  .pr-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #122320;
+  }
+
+  .pr-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pr-brand .brand-mark {
+    width: 30px;
+    height: 30px;
+    filter: none;
+  }
+
+  .pr-brand strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 14pt;
+    font-weight: 640;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+
+  .pr-brand span {
+    display: block;
+    font-size: 8pt;
+    color: #4b5b55;
+  }
+
+  .pr-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-family: var(--font-mono);
+    font-size: 7.4pt;
+    color: #444;
+    text-align: right;
+  }
+
+  .pr-goal {
+    margin-bottom: 8px;
+  }
+
+  .pr-kicker {
+    margin-bottom: 2px;
+    font-family: var(--font-mono);
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #075a55;
+  }
+
+  .pr-goal h1 {
+    margin-bottom: 4px;
+    font-family: var(--font-display);
+    font-size: 20pt;
+    font-weight: 620;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .pr-goal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 16px;
+    font-size: 9pt;
+    color: #3c4b46;
+  }
+
+  .pr-demo {
+    margin-bottom: 8px;
+    padding: 6px 8px;
+    border: 1px solid #c98a00;
+    border-radius: 6px;
+    background: #fff6e0;
+    font-size: 8.4pt;
+    font-weight: 600;
+    color: #5a3900;
+  }
+
+  .pr-section {
+    margin-top: 11px;
+  }
+
+  .pr-section h2 {
+    margin-bottom: 5px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #cfc6b6;
+    font-family: var(--font-mono);
+    font-size: 7.6pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #075a55;
+  }
+
+  .pr-section h2 small {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: #555;
+  }
+
+  .pr-section h3 {
+    margin: 2px 0 3px;
+    font-family: var(--font-display);
+    font-size: 12.5pt;
+    font-weight: 620;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .pr-section p {
+    margin-bottom: 4px;
+    color: #2b3b36;
+  }
+
+  .pr-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.8pt;
+  }
+
+  .pr-table th,
+  .pr-table td {
+    padding: 4px 6px;
+    border: 1px solid #d8d0c0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .pr-table th {
+    width: 22%;
+    background: #f5f1e8;
+    font-weight: 700;
+    font-size: 8.2pt;
+    color: #3c4b46;
+  }
+
+  .pr-table td {
+    width: 28%;
+    font-weight: 600;
+  }
+
+  .pr-insights li,
+  .pr-causes li {
+    margin-bottom: 4px;
+    break-inside: avoid;
+    color: #2b3b36;
+  }
+
+  .pr-insights span {
+    font-weight: 700;
+    color: #075a55;
+  }
+
+  .pr-scenario-line {
+    font-size: 8.8pt;
+    color: #4b5b55;
+  }
+
+  .pr-scenario-facts {
+    margin-top: 3px;
+  }
+
+  .pr-scenario-facts li {
+    margin-bottom: 2px;
+    color: #2b3b36;
+  }
+
+  .pr-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .pr-compare-col {
+    padding: 8px 9px;
+    border: 1px solid #d8d0c0;
+    border-radius: 8px;
+    break-inside: avoid;
+  }
+
+  .pr-compare-col--best {
+    border-top: 3px solid #0fa47e;
+    background: #f6fcf9;
+  }
+
+  .pr-compare-col--worst {
+    border-top: 3px solid #ec5a44;
+    background: #fff7f4;
+  }
+
+  .pr-compare-col h3 {
+    font-size: 10.5pt;
+  }
+
+  .pr-bottomline {
+    margin-top: 6px;
+    padding: 7px 9px;
+    border-left: 3px solid #f2a007;
+    background: #fbf7ef;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .pr-section--pagebreak {
+    break-before: page;
+  }
+
+  .pr-route {
+    margin-top: 7px;
+    padding: 8px 9px;
+    border: 1px solid #d8d0c0;
+    border-radius: 8px;
+    break-inside: avoid;
+  }
+
+  .pr-route header h3 {
+    margin: 0 0 1px;
+    font-size: 11pt;
+  }
+
+  .pr-route header h3 span {
+    font-family: var(--font-mono);
+    font-size: 8.4pt;
+    font-weight: 700;
+    color: #075a55;
+  }
+
+  .pr-route-sub {
+    font-size: 8.6pt;
+    color: #4b5b55;
+    margin-bottom: 3px;
+  }
+
+  .pr-steps {
+    margin: 4px 0 4px 14px;
+    padding: 0;
+    list-style: decimal;
+  }
+
+  .pr-steps li {
+    margin-bottom: 2px;
+    color: #2b3b36;
+  }
+
+  .pr-risks {
+    font-size: 8.6pt;
+    color: #7f2a1c;
+  }
+
+  .pr-plan li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 3px;
+    break-inside: avoid;
+  }
+
+  .pr-plan-week {
+    flex-shrink: 0;
+    min-width: 50px;
+    font-family: var(--font-mono);
+    font-size: 7.4pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #075a55;
+    padding-top: 1px;
+  }
+
+  .pr-plan-box {
+    display: inline-grid;
+    place-items: center;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    border: 1px solid #122320;
+    border-radius: 3px;
+    font-size: 8pt;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .pr-question {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 12pt;
+    line-height: 1.3;
+    color: #122320;
+  }
+
+  .pr-footer {
+    margin-top: 14px;
+    padding-top: 7px;
+    border-top: 1px solid #cfc6b6;
+    font-size: 7.6pt;
+    line-height: 1.45;
+    color: #555;
+  }
+
+  .pr-footer p + p {
+    margin-top: 3px;
+  }
+
+  .pr-footer .ico {
+    vertical-align: -2px;
+    margin-right: 3px;
+  }
+}

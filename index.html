@@ -2,36 +2,130 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080a14" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F1E6" />
+    <meta name="color-scheme" content="light" />
+    <title>Money Radar AI — veja os caminhos antes de gastar</title>
     <meta
       name="description"
-      content="Nexora transforma decisões em mapas de possibilidades interativos."
+      content="Descubra o que acontece se você gastar assim: a IA lê seus números e desenha os caminhos até o seu objetivo, do melhor ao pior, com plano de 30 dias."
     />
-    <title>Nexora — mapa de possibilidades</title>
+    <meta property="og:title" content="Money Radar AI — descubra o que acontece se você gastar assim" />
+    <meta
+      property="og:description"
+      content="Raio-x financeiro de 90 segundos com IA: entenda por que o dinheiro não sobra, teste um gasto e explore os caminhos até o seu objetivo."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <style>
-      .nx-loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#13203a,#05070f 70%);color:#e8eaf6;font:500 13px/1.5 system-ui,sans-serif}
-      .nx-loader-card{width:min(300px,80vw);text-align:center}
-      .nx-loader-mark{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;border:1px solid #3b5a82;display:grid;place-items:center;font-size:22px;color:#abd7ff;box-shadow:0 0 34px #4ba3ff44;animation:nx-orbit 1.6s linear infinite}
-      .nx-loader-bar{height:3px;margin:14px 0 8px;border-radius:9px;background:#1b2740;overflow:hidden}
-      .nx-loader-bar span{display:block;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#68e5ff,#bd9bff,#ffc978);transition:transform .35s}
-      .nx-loader-step{color:#98a2c2;font-size:12px}
-      .nx-loader-tasks{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-      @keyframes nx-orbit{to{box-shadow:0 0 34px #bd9bff55;transform:rotate(360deg)}}
-      @media (prefers-reduced-motion:reduce){.nx-loader-mark{animation:none}.nx-loader-bar span{transition:none}}
+      html,
+      body {
+        margin: 0;
+        background: #f6f1e6;
+        color: #122320;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(60% 50% at 50% 42%, rgba(23, 212, 196, 0.16), transparent 70%),
+          #f6f1e6;
+        font-family: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+        transition: opacity 0.28s ease, visibility 0.28s ease;
+      }
+      #boot.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #boot .boot-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+        padding: 24px;
+      }
+      #boot .boot-mark {
+        width: 58px;
+        height: 58px;
+        border-radius: 17px;
+        box-shadow: 0 18px 40px -18px rgba(14, 43, 42, 0.55);
+        animation: boot-pulse 1.5s ease-in-out infinite;
+      }
+      #boot .boot-name {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      #boot .boot-name span {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #07544f;
+        background: #e2f7f2;
+        border-radius: 999px;
+        padding: 3px 8px;
+        margin-left: 6px;
+        vertical-align: 3px;
+      }
+      #boot .boot-tag {
+        font-size: 13px;
+        color: #4c5c57;
+        margin: 0;
+      }
+      @keyframes boot-pulse {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-5px) scale(1.03);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .boot-mark {
+          animation: none;
+        }
+      }
     </style>
   </head>
   <body>
-    <div class="nx-loader" id="nx-loader" role="progressbar" aria-label="Carregando Nexora" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-busy="true">
-      <div class="nx-loader-card">
-        <div class="nx-loader-mark" aria-hidden="true">✦</div>
-        <strong>Nexora</strong>
-        <div class="nx-loader-bar"><span></span></div>
-        <p class="nx-loader-step">Iniciando…</p>
-        <ol class="nx-loader-tasks"></ol>
+    <div id="boot" aria-hidden="true">
+      <div class="boot-inner">
+        <svg class="boot-mark" width="58" height="58" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.6" y="0.6" width="38.8" height="38.8" rx="11.4" fill="#0E2B2A" />
+          <circle cx="20" cy="20" r="12.6" stroke="#8FE9DD" stroke-opacity="0.22" stroke-width="1.3" />
+          <path d="M20 7.4A12.6 12.6 0 0 1 32.6 20" stroke="#8FE9DD" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M20 3A17 17 0 0 1 37 20" stroke="#8FE9DD" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M20 20V12.6M20 20l7.2 3.6M20 20l-6.6 4.4" stroke="#9CF0E4" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="20" cy="20" r="4.2" fill="#17D4C4" />
+          <circle cx="20" cy="20" r="1.7" fill="#FFFDF8" />
+          <circle cx="20" cy="12.6" r="2.5" fill="#4BE0AE" />
+          <circle cx="27.2" cy="23.6" r="2.5" fill="#FFB52E" />
+          <circle cx="13.4" cy="24.4" r="2.5" fill="#FF7A62" />
+        </svg>
+        <div class="boot-name">Money Radar <span>AI</span></div>
+        <p class="boot-tag">Preparando o seu radar…</p>
       </div>
     </div>
     <div id="app"></div>
-    <script type="module" src="/src/vehicle-app.ts"></script>
+    <noscript>
+      <div style="max-width: 560px; margin: 64px auto; padding: 0 24px; text-align: center">
+        <h1 style="font-family: Georgia, serif; font-weight: 600">Money Radar AI</h1>
+        <p style="line-height: 1.6">
+          O Money Radar AI precisa de JavaScript para desenhar o seu mapa de caminhos. Ative o JavaScript no seu navegador e
+          recarregue a página.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Money Radar AI — tokens de design e reset
+   Tema claro quente/editorial: papel, porcelana, verde-petróleo e núcleo turquesa.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Superfícies */
+  --paper: #f6f1e6;
+  --paper-2: #f0e9db;
+  --paper-3: #e9e0ce;
+  --porcelain: #fffdf8;
+  --porcelain-2: #fbf7ef;
+
+  /* Tinta */
+  --ink: #122320;
+  --ink-2: #2b3b36;
+  --ink-soft: #4b5b55;
+  --ink-mute: #5d6c67;
+  --line: #e1d8c7;
+  --line-strong: #cbbfa8;
+
+  /* Núcleo / marca */
+  --teal: #12b8aa;
+  --teal-bright: #17d4c4;
+  --teal-deep: #0a6a65;
+  --teal-ink: #075a55;
+  --mint: #e2f7f2;
+  --mint-2: #cdf1ea;
+  --teal-glow: #b9f5ec;
+  --petrol: #0e2b2a;
+  --petrol-2: #143c39;
+  --petrol-3: #1b4c48;
+
+  /* Rotas */
+  --best: #0fa47e;
+  --best-ink: #065243;
+  --best-soft: #ddf3eb;
+  --best-line: #b7e5d5;
+  --balanced: #3b74ff;
+  --balanced-ink: #1b3fa8;
+  --balanced-soft: #e1e9ff;
+  --balanced-line: #bed0ff;
+  --risky: #f2a007;
+  --risky-ink: #7a4900;
+  --risky-soft: #fcefd3;
+  --risky-line: #f3d595;
+  --worst: #ec5a44;
+  --worst-ink: #99301f;
+  --worst-soft: #fbe1da;
+  --worst-line: #f6bfb4;
+
+  /* Apoio */
+  --violet: #7c5cff;
+  --violet-ink: #4e33c4;
+  --violet-soft: #ece7ff;
+  --raspberry: #d9467a;
+  --raspberry-ink: #a32652;
+  --raspberry-soft: #fbe2eb;
+  --amber-ink: #7a4900;
+  --amber-soft: #fcefd3;
+  --coral-ink: #99301f;
+  --coral-soft: #fbe1da;
+
+  /* Tipografia */
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+  --font-ui: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Raio e sombra */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --radius-pill: 999px;
+  --shadow-xs: 0 1px 2px rgba(18, 35, 32, 0.06);
+  --shadow-sm: 0 2px 8px rgba(18, 35, 32, 0.06), 0 1px 2px rgba(18, 35, 32, 0.05);
+  --shadow-md: 0 14px 34px -18px rgba(14, 43, 42, 0.28), 0 3px 10px rgba(14, 43, 42, 0.05);
+  --shadow-lg: 0 36px 80px -36px rgba(14, 43, 42, 0.38), 0 10px 24px -14px rgba(14, 43, 42, 0.12);
+
+  /* Layout */
+  --container: 1220px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 72px;
+  --focus: #0a6a65;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 0.75, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.35, 0.5, 1);
+}
+
+/* Barra de rolagem no tom do tema (Chrome/Edge/Safari + Firefox) */
+html {
+  scrollbar-color: #c4b79f #f1eadc;
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1eadc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4b79f;
+  border-radius: 999px;
+  border: 3px solid #f1eadc;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0e9f92;
+}
+
+::-webkit-scrollbar-corner {
+  background: #f1eadc;
+}
+
+/* Seleção de texto */
+::selection {
+  background: var(--mint-2);
+  color: var(--ink);
+}
+
+/* Reset enxuto */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote,
+fieldset {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Foco visível e consistente (AA) */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.privacy,
+.pro-panel,
+.final-cta,
+.ws-section--pro,
+.petrol-surface {
+  --focus: #9cf5ea;
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

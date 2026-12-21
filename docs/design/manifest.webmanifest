@@ -1,0 +1,22 @@
+{
+  "name": "Money Radar AI",
+  "short_name": "Money Radar",
+  "description": "Um guia financeiro com IA para descobrir quais caminhos levam ao seu objetivo.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F4EFE4",
+  "theme_color": "#F7F4EC",
+  "categories": ["finance", "productivity", "education"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

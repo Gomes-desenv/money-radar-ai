@@ -1,178 +1,196 @@
-<h1 align="center">Nexora</h1>
+<h1 align="center">Money Radar AI</h1>
 
 <p align="center">
-  <strong>Veja os caminhos antes de decidir.</strong><br />
-  Planejador determinístico de metas que transforma um cenário em um mapa interativo de possibilidades.
+  <strong>Descubra o que acontece se você gastar assim.</strong><br />
+  Um guia financeiro com IA que mostra por que seu dinheiro não sobra, o que ela percebe nos seus números e quais caminhos levam você ao seu objetivo.
 </p>
 
 <p align="center">
-  <a href="package.json"><img src="https://img.shields.io/badge/vers%C3%A3o-0.1.0-8fd5ff?style=flat-square" alt="Versão 0.1.0" /></a>
+  <img src="https://img.shields.io/badge/vers%C3%A3o-1.0.0-0E9F7A?style=flat-square" alt="Versão 1.0.0" />
   <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.9" />
   <img src="https://img.shields.io/badge/Vite-7.3-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 7.3" />
-  <img src="https://img.shields.io/badge/Canvas-d3--force-0b7285?style=flat-square" alt="Canvas com d3-force" />
-  <img src="https://img.shields.io/badge/sem%20IA%20no%20c%C3%A1lculo-100%25%20local-22c55e?style=flat-square" alt="Sem IA no cálculo e 100% local" />
+  <img src="https://img.shields.io/badge/IA-Gemini-0FBFB0?style=flat-square" alt="IA com Gemini" />
+  <img src="https://img.shields.io/badge/tema-claro%20editorial-F29F05?style=flat-square" alt="Tema claro editorial" />
 </p>
 
-| | |
-| --- | --- |
-| **O que é** | Planejador de metas com grafo interativo de rotas e riscos |
-| **Recursos planejados** | Dinheiro (R$) ou tempo de dedicação (horas) |
-| **Assuntos** | 10 (veículo, imóvel, viagem, educação, negócio, dívidas, reserva, casamento/evento, tecnologia e investimento) |
-| **Mapa** | 62 pontos iniciais, até 110 após três gerações |
-| **Stack** | TypeScript, Vite, Canvas, d3-force, GSAP, Three.js e Fontsource |
-| **Dados enviados** | Nenhum: cálculo e interface rodam no navegador |
-| **Licença do componente gráfico** | MIT (`src/openllm/LICENSE`, ver [Licença e créditos](#licença-e-créditos)) |
-
-## Sumário
-
-- [Capturas de tela](#capturas-de-tela)
-- [O que é o Nexora](#o-que-é-o-nexora)
-- [Recursos](#recursos)
-- [Como funciona](#como-funciona)
-- [O grafo de possibilidades](#o-grafo-de-possibilidades)
-- [Assuntos, pesos e pontuação](#assuntos-pesos-e-pontuação)
-- [Privacidade, limites e o que o app não faz](#privacidade-limites-e-o-que-o-app-não-faz)
-- [Tecnologias](#tecnologias)
-- [Executar localmente](#executar-localmente)
-- [Testes e build](#testes-e-build)
-- [Estrutura do projeto](#estrutura-do-projeto)
-- [Licença e créditos](#licença-e-créditos)
+> **Aviso:** o Money Radar AI é uma ferramenta de educação e organização financeira. Não é consultoria nem recomendação de investimento. As análises são estimativas geradas com apoio de IA e podem conter erros.
 
 ## Capturas de tela
 
-| Início | Mapa de possibilidades |
+| Landing | Mapa em árvore |
 | --- | --- |
-| ![Tela inicial do Nexora com a chamada "Veja os caminhos antes de decidir" e uma prévia do mapa](docs/screenshots/nexora-inicio.png) | ![Mapa de possibilidades do exemplo Ferrari azul com quatro rotas à esquerda e desvios tracejados à direita](docs/screenshots/nexora-mapa.png) |
+| ![Landing do Money Radar AI em tema claro com a chamada Descubra o que acontece se você gastar assim e prévia do grafo](docs/screenshots/landing-desktop.png) | ![Mapa em árvore do Money Radar AI com o objetivo Quitar R$ 8 mil no centro e quatro caminhos, do melhor ao pior](docs/screenshots/mapa-desktop.png) |
+| **Pior caminho no painel lateral (1440 px)** | **Raio-x: revisão antes de gerar o mapa** |
+| ![Pior caminho selecionado no grafo com painel lateral mostrando nota 10 de 100 e o bloqueio Pro](docs/screenshots/painel-rota.png) | ![Revisão do raio-x com os cartões de objetivo, renda, custos, dívidas e teste do gasto](docs/screenshots/raio-x-revisao.png) |
+| **Plano de 30 dias com paywall suave** | **Mapa no celular (390 px)** |
+| ![Plano de 30 dias com as duas primeiras tarefas liberadas no Grátis e o restante desfocado no Pro](docs/screenshots/plano-pro.png) | ![Mapa em árvore no celular com o objetivo fixo no cabeçalho e os quatro caminhos no grafo](docs/screenshots/mobile-mapa.png) |
 
-<p align="center">
-  <img src="docs/screenshots/nexora-mobile.png" alt="Tela inicial do Nexora em celular de 390 px de largura" width="240" />
-  <br />
-  <sub>Interface responsiva: tela inicial em 390 px de largura.</sub>
-</p>
+Mais capturas em [`docs/screenshots/`](docs/screenshots): painel do caminho no celular (`mobile-painel.png`), landing mobile (`mobile-landing.png`), raio-x mobile (`mobile-raio-x.png`), tablet 768 px (`tablet-mapa.png`) e página completa do mapa (`mapa-completo.png`). Todas foram capturadas do app real em modo demonstração, com o mapa de exemplo gerado pela IA.
 
-As capturas foram feitas do próprio app em execução local, com dados dos exemplos incluídos.
+## O que é
 
-## O que é o Nexora
+O **Money Radar AI** responde a três perguntas que quase todo mundo faz e poucos lugares respondem de forma visual:
 
-O Nexora ajuda a enxergar uma meta como uma decisão com vários caminhos. Em vez de devolver um número solto, ele monta um mapa com **quatro rotas para chegar à meta**, **quatro desvios de risco** e um **Plano B** para cada rota, para você comparar alternativas, prazos e ritmos antes de agir.
+1. **“Se eu gastar assim, o que acontece?”** O usuário testa uma compra, um parcelamento, um gasto recorrente ou um corte mensal e vê o impacto na sobra e no objetivo.
+2. **“Por que meu dinheiro não sobra?”** A IA cruza renda, custos fixos, gastos variáveis, dívidas e reserva para levantar causas prováveis com evidência, sem julgar.
+3. **“Qual caminho me leva ao meu objetivo?”** O mapa mostra quatro estratégias diferentes, do melhor ao pior caminho, com etapas, resultado, riscos e pontuação.
 
-O app é determinístico: as mesmas entradas produzem sempre o mesmo mapa. Não usa LLM, não consulta preços, não envia dados e não guarda perfil. A abertura traz uma prévia ilustrativa da árvore. Use **Montar meu cenário** para escolher o assunto e o recurso principal, ou abra um dos exemplos no menu **Exemplos**.
+O grafo é o protagonista: uma **árvore radial** em tema claro com o **objetivo sempre no centro**. Cada ramo é um caminho possível. O usuário pode navegar, dar zoom, clicar em etapas, comparar o melhor e o pior caminho, voltar pelo modo lista e salvar o próprio mapa.
 
-**Para quem:** quem está planejando uma compra grande, uma mudança de carreira, um curso, uma viagem, uma reserva ou um negócio e quer comparar opções com clareza antes de decidir.
+## O que a IA entrega
 
-## Recursos
-
-- **Dois recursos principais.** Escolha entre **dinheiro (R$)** e **tempo de dedicação (horas)**. No modo financeiro, informe sobra mensal, valor reservado, valor-alvo e custo anual recorrente. No modo de dedicação, informe horas livres por semana, horas já realizadas, esforço total estimado e demanda semanal para manter o resultado.
-- **Quatro rotas com estratégias diferentes.** Cada rota aplica uma fração do recurso disponível: **Mais rápida** (100%), **Menor custo** (75%), **Menor risco** (40%) e **Equilibrada** (60%). As estratégias se adaptam à unidade escolhida; perfil e renda informada são apenas contexto.
-- **Mapa vivo de possibilidades.** Cada cenário começa com **62 pontos**: partida, objetivo, quatro rotas para a meta à esquerda e quatro caminhos de risco à direita, cada um com destino próprio. Os desvios tracejados indicam consequências possíveis, não previsões.
-- **Exploração em três gerações.** O botão **Aumentar opções** amplia os dois lados em três rodadas determinísticas: **62 → 78 → 94 → 110 pontos**. Cada rodada acrescenta 8 pontos de cada lado sem remover as saídas já disponíveis. Também é possível abrir apenas o ramo adicional de uma rota à esquerda antes da primeira rodada.
-- **Comparação de rotas.** Um painel mostra as quatro rotas lado a lado com pontuação, sobra usada, aporte, prazo, custo recorrente e desvio de risco. Cada rota tem pontuação ponderada, classificação e um ramo separado de **Plano B**.
-- **Pesos ajustáveis.** São 10 assuntos, cada um com pesos editáveis para seis critérios. Um radar mostra os pesos e as notas da rota selecionada; rotas mais bem pontuadas acendem linhas mais fortes.
-- **Navegação pelo mapa.** Arraste os pontos ou o fundo, amplie, use a lista, ajuste tamanho e forças na engrenagem ou mude a altura do grafo pelo canto inferior direito. Passe o mouse ou selecione um ponto para destacar suas conexões; o caminho da partida até o ponto selecionado ganha brilho quase branco. **Voltar** retorna ao ponto visitado anteriormente, inclusive após trocar de lado.
-- **Teclado e tela cheia.** No mapa, `←` e `→` seguem as ligações, `↑` e `↓` trocam de ramo, `Enter` avança ou explora, `Backspace` volta e `Shift` + setas movem a câmera. **Tela cheia** usa a API nativa e, sem ela, ocupa a janela por CSS.
-- **Movimento com controle.** GSAP anima a interface e Three.js acrescenta um campo de estrelas à prévia quando WebGL 2 está disponível. O fundo pausa fora da tela ou quando a aba fica oculta. **Pausar animações** desliga apenas os movimentos decorativos, sem desligar a navegação, e a preferência de movimento reduzido do sistema também é respeitada.
+- **Diagnóstico** com manchete, resumo e nota do radar (0 a 100).
+- **O que a IA vê em você:** de 4 a 5 insights classificados como força, atenção, alerta ou descoberta, cada um com evidência e métrica.
+- **Causas prováveis:** de 3 a 4 hipóteses com evidência e nível de confiança. São hipóteses, não diagnósticos fechados.
+- **Veredito do gasto testado:** impacto imediato, impacto no objetivo, atraso estimado em meses, nível de risco e alternativa prática.
+- **Quatro caminhos:** melhor, equilibrado, arriscado e pior. Cada um com 3 etapas, resultado detalhado, riscos e pontuação.
+- **Comparação melhor x pior caminho** e uma frase de fechamento.
+- **Plano de 30 dias:** 6 a 8 tarefas distribuídas entre as quatro semanas, com esforço estimado e checkboxes persistentes.
+- **Próxima pergunta:** uma pergunta que ajudaria a afinar o diagnóstico e convidar a pessoa a refazer o raio-x.
 
 ## Como funciona
 
-1. **Descreva o cenário.** Escolha o assunto (ou deixe o app detectar automaticamente pelas palavras-chave da meta) e o recurso principal. A meta é classificada de forma determinística em um dos 10 assuntos.
-2. **O cálculo acontece no navegador.** O prazo financeiro é calculado sem juros, inflação ou rendimento. O prazo de dedicação parte das horas restantes divididas pela dedicação semanal e é apresentado em semanas, meses ou anos, sem prever pausas. A renda informada no contexto não é tratada como sobra mensal.
-3. **As rotas são pontuadas e ordenadas.** Cada assunto tem pesos para seis critérios. A nota de prazo é recalculada quando os dados necessários foram preenchidos, e as rotas são ordenadas pela pontuação final.
-4. **O mapa é gerado.** As mesmas entradas produzem sempre o mesmo mapa. As etapas financeiras distinguem dados ausentes de valores informados; metas em horas mostram ritmo semanal, esforço total e prazo em anos sem linguagem financeira.
-5. **Explore e compare.** Selecione pontos, abra os menus **← Meta** e **Risco →**, avance pelas rotas, volte pelo histórico e aumente as opções até três gerações extras.
+```text
+Usuário responde 6 passos do raio-x
+              ↓
+POST /api/analyze (servidor Node)
+              ↓
+Gemini interpreta e devolve JSON estruturado
+              ↓
+Servidor valida o contrato e calcula o retrato numérico
+              ↓
+Frontend desenha a árvore radial em Canvas + painéis interativos
+              ↓
+Mapa salvo no navegador: Meus mapas, plano de 30 dias e Pro
+```
 
-**Sobre a completude:** quando o app mostra "Dados X%", isso indica quantos dados foram preenchidos, não a chance de alcançar a meta. Valores e horas são estimativas informadas por você e não são verificados nem inventados pelo app.
+### Raio-x em 6 passos
 
-## O grafo de possibilidades
+1. **Objetivo:** título, valor-alvo e prazo em meses (opcional).
+2. **Renda e reserva:** renda líquida mensal e quanto está guardado.
+3. **Custos fixos e gastos variáveis:** quanto sai todo mês e quanto é gasto no dia a dia.
+4. **Dívidas e parcelas:** quanto é pago por mês em parcelas e dívidas.
+5. **O teste do gasto:** o que a pessoa pensa em comprar ou mudar, valor, forma de pagamento (à vista, parcelado, mensal ou corte) e observações livres.
+6. **Revisão:** confere os dados e gera o mapa com IA.
 
-O mapa usa Canvas e o motor de física e câmera do componente `GraphView` do [OpenLLM Wiki](https://github.com/Gomes-desenv/openllm-wiki), sob licença MIT (aviso preservado em [`src/openllm/LICENSE`](src/openllm/LICENSE)). A integração adapta os grupos às rotas e usa um número fixo de iterações do `d3-force`, sem depender do tempo de animação para assentar o layout.
+### O grafo
 
-A estética é de constelação: fundo azul-noite, pontos circulares claros, conexões azuladas discretas e pulso luminoso monocromático. O caminho selecionado fica quase branco e mais brilhante; desvios de risco usam traço tracejado e tom azul-acinzentado, sem arco-íris de cores por rota. Cada rota tem traço, gradiente e pulso próprios. A meta e todos os desfechos sem saída são pontos maiores, com contorno luminoso estático e identificação no modo lista. Na primeira visita, a tela de carregamento acompanha as etapas reais de preparo: fontes, motor do grafo, campo de estrelas e primeiro quadro.
+- Núcleo central luminoso = **objetivo do usuário**, sempre visível no grafo e no cabeçalho fixo.
+- Quatro ramos principais coloridos por qualidade: melhor (verde), equilibrado (cobalto), arriscado (âmbar) e pior (coral).
+- Cada rota tem três etapas, um resultado e desvios de risco, além de micro-ramos e partículas que dão a sensação de árvore viva.
+- **Interação:** hover acende o caminho até o núcleo; clique abre o painel da rota/etapa; roda ou pinça dá zoom; arrastar move; duplo clique ou botão enquadra; teclado navega entre rotas e nós; modo lista oferece leitura acessível.
+- Animações com GSAP e Canvas respeitam `prefers-reduced-motion`.
 
-## Assuntos, pesos e pontuação
+## Retenção e monetização
 
-Os 10 assuntos são: **veículo, imóvel, viagem, educação, abrir negócio, quitar dívidas, reserva de emergência, casamento/evento, tecnologia e investimento**. A classificação usa as palavras-chave do texto da meta ou a escolha manual no formulário.
+O produto foi desenhado para ser útil de primeira e ter motivo para voltar:
 
-Cada assunto tem pesos ajustáveis para seis critérios. No modo financeiro, eles incluem custo, prazo, segurança financeira e liquidez; no modo de dedicação, incluem carga semanal, prazo, sustentabilidade e flexibilidade. Qualidade da escolha e impacto pessoal são considerados em ambos.
+- **Mapa sempre à mão:** último relatório restaurado ao abrir e histórico “Meus mapas” no cabeçalho.
+- **Plano de 30 dias interativo:** progresso salvo no navegador.
+- **Melhor x pior caminho:** comparação visual instantânea no grafo e em cartões.
+- **Exportar e copiar resumo:** impressão/PDF limpa e resumo textual sem dados sensíveis.
+- **Planos:** Grátis com o mapa, o diagnóstico, o resumo das rotas, reavaliação com os mesmos dados e as 2 primeiras tarefas do plano; **Pro R$ 19,90/mês** com até 10 mapas por mês (uso justo), plano completo, comparação aprofundada, exportação e histórico para acompanhar a evolução.
+- **Pré-venda honesta:** o botão do Pro abre um modal de interesse com consentimento explícito (checkbox não pré-marcado) que salva o e-mail via `POST /api/leads` em `data/leads.jsonl` (ignorado no git). Não há cobrança real nesta versão. Para explorar o produto completo sem pagar, existe o botão **Ativar demonstração Pro** local.
 
-A pontuação é `Σ(peso × nota) ÷ Σpesos × 100`. Rotas mais bem pontuadas acendem linhas mais fortes, e o painel mostra a classificação e o radar de pesos e notas da rota selecionada. Tudo é regra explícita em código: nada é sorteado e nada é inferido por IA.
+Estratégia comercial completa em [`docs/MONETIZACAO-E-RETENCAO.md`](docs/MONETIZACAO-E-RETENCAO.md).
 
-## Privacidade, limites e o que o app não faz
+## Privacidade, limites e cuidado
 
-- **Sem IA e sem envio de dados.** Não há LLM, telemetria, consulta de preços ou envio de informações para servidores. O cálculo e a interface rodam no navegador.
-- **Sem persistência de perfil.** O app não guarda seus dados de perfil. A navegação usa três telas (`#inicio`, `#cenario` e `#mapa`), e o botão **Voltar** do navegador funciona entre elas.
-- **Não é uma previsão.** Os desvios tracejados são consequências possíveis, não previsões. O prazo financeiro ignora juros, inflação e rendimento; o prazo de dedicação não prevê pausas.
-- **Não valida nem inventa números.** Valores e horas vêm do que você informa. A porcentagem de completude mede dados preenchidos, não probabilidade de sucesso.
-- **Exemplos ilustrativos.** O app abre com uma prévia ilustrativa e traz cenários de exemplo no menu **Exemplos** para demonstrar o funcionamento.
+- **Chave de IA só no servidor.** O frontend nunca vê `GEMINI_API_KEY`. A chave fica em variável de ambiente ou `.env.local` (ignorado pelo git) e é enviada ao Gemini pelo cabeçalho `x-goog-api-key`, nunca pela URL.
+- **Dados financeiros não são gravados no servidor.** O raio-x é usado para gerar a resposta e não entra em logs. O histórico fica no `localStorage` do próprio navegador. A análise ao vivo é processada pelo Google Gemini apenas para gerar a resposta; o campo de observações passa por redação de CPF, cartão, telefone e e-mail antes do envio.
+- **Leads:** somente e-mail, origem, interesse, consentimento (flag, versão do aviso e data/hora) em `data/leads.jsonl`, com deduplicação por e-mail e retenção padrão de 12 meses (`npm run purge:leads`). Nada de valores, dívidas, renda ou objetivo financeiro.
+- **Sem senhas ou documentos.** O app não pede CPF, senha de banco ou número de cartão.
+- **Sem recomendação de investimento.** O prompt proíbe indicar produtos financeiros, prometer rendimento ou usar linguagem alarmista; uma revisão automática refaz a resposta se aparecerem termos proibidos.
+- **Limites de uso:** 8 análises por IP a cada 10 minutos, 12 por dia por IP, 200 por dia no servidor, no máximo 3 análises simultâneas, corpo de até 32 KB e timeout total de 45 s na IA (todos ajustáveis por variáveis de ambiente). Respostas de limite trazem `Retry-After`.
+- **Limitações:** as estimativas de prazo e atraso são aproximações educativas baseadas apenas nos dados informados, sem considerar juros que não foram informados; a IA pode errar. Sem chave de IA, o app roda em modo demonstração com um mapa de exemplo gerado previamente pela própria IA e avisa que os números preenchidos não foram usados. O pagamento do Pro ainda não está integrado. O histórico é local do navegador, não sincroniza entre aparelhos.
 
-## Tecnologias
+## Stack
 
-| Camada | Escolha |
+| Camada | Tecnologia |
 | --- | --- |
-| Linguagem | TypeScript 5.9 em modo estrito, com `tsc --noEmit` no build |
-| Build e servidor de desenvolvimento | Vite 7.3 |
-| Grafo e física | Canvas 2D, `d3-force` e o `GraphView` adaptado do OpenLLM Wiki |
-| Animação | GSAP e campo de estrelas opcional com Three.js (WebGL 2) |
-| Tipografia | Space Grotesk, Instrument Serif e JetBrains Mono via Fontsource, incluídas localmente |
-| Testes | Runner nativo do Node (`node --test`) sobre os módulos de planejamento e do grafo |
+| Frontend | TypeScript estrito + Vite 7, sem framework de UI, DOM modular e Canvas 2D |
+| Animações | GSAP e requestAnimationFrame |
+| Tipografia | Fraunces variável (display), Manrope variável (interface) e JetBrains Mono variável (dados), locais via Fontsource |
+| Backend | Node.js ESM sem dependências extras, endpoints `/api/health`, `/api/analyze`, `/api/leads` |
+| IA | Gemini REST (`generateContent`) com JSON estruturado; padrão `gemini-3.1-flash-lite` |
+| Testes | `node:test` para contrato, API e Gemini; Playwright Python para jornadas, responsividade e acessibilidade |
 
-## Executar localmente
+## Rodar localmente
 
-Requisito: **Node.js 22.12 ou compatível** (o `.nvmrc` fixa `22.12.0`).
+Requisito: **Node.js 22.12 ou compatível**.
 
 ```bash
 npm ci
+
+# Opcional: IA ao vivo. Sem chave, o app funciona em modo demonstração.
+# Crie .env.local (ignorado pelo git) com:
+# GEMINI_API_KEY=sua_chave_aqui
+# GEMINI_MODEL=gemini-3.1-flash-lite
+
 npm run dev      # http://127.0.0.1:8000/
-npm test
-npm run build    # typecheck + build de produção em dist/
-npm run preview  # serve o build de produção
 ```
 
-## Testes e build
+Para produção:
 
 ```bash
-npm test         # 34 testes: cálculo, pesos, rotas, expansões, teclado e trilha luminosa
-npm run typecheck
-npm run build    # tsc --noEmit && vite build
+npm run build
+npm start        # http://localhost:4173/ (defina PORT se quiser outra porta)
 ```
 
-A suíte cobre, entre outros pontos:
+Observações:
 
-- perfil sem orçamento, reserva ou cotação não produz prazo, e os mesmos dados produzem sempre o mesmo resultado;
-- dedicação em horas calcula semanas e exibe duração em anos;
-- cada geração preserva os ramos, acrescenta 8 pontos de cada lado e para na terceira (62, 78, 94 e 110 pontos);
-- as quatro opções por lado terminam em destinos próprios, longe da meta, e expandir uma rota não apaga etapas nem depende da ordem de expansão;
-- classificação por palavras-chave, pontuação ponderada e etapas próprias por assunto, com Plano B e faixas ordenadas.
+- `.env.local` e `.env` são carregados automaticamente por `vite.config.ts` e `server.mjs`; `.env.example` mostra as variáveis.
+- Em desenvolvimento, o Vite usa um plugin que monta os mesmos endpoints de `server/handler.mjs`. Em produção, `server.mjs` serve `dist/` e a API, escuta em `127.0.0.1` por padrão (use `HOST=0.0.0.0` em container) e envia cabeçalhos de segurança como CSP e `X-Frame-Options`.
+- Para regerar o mapa de demonstração com IA ao vivo (PowerShell): `$env:GEMINI_API_KEY="sua_chave"; node scripts/generate-demo.mjs`. Em bash: `GEMINI_API_KEY=... node scripts/generate-demo.mjs`. Depois valide com `npm run check:demo`.
+- Para expor a API atrás de um proxy reverso confiável, defina `TRUST_PROXY=true` (usa `X-Forwarded-For`/`X-Forwarded-Host`) e, se o frontend estiver em outro domínio, liste a origem em `ALLOWED_ORIGINS`. POSTs exigem `Content-Type: application/json` e mesma origem (proteção simples contra CSRF).
+
+## Testes
+
+```bash
+npm test            # contrato, validação, privacidade, limites, retry e API (18 testes)
+npm run check:demo  # integridade matemática e de copy do mapa de exemplo
+npm run typecheck
+npm run build
+
+# E2E (requer servidor em http://127.0.0.1:8000 e Playwright Python instalado):
+python qa/e2e_money_radar.py
+
+# Retenção de leads (remove registros com mais de LEADS_RETENTION_DAYS dias):
+npm run purge:leads
+```
+
+Resultados finais e evidências ficam em [`docs/QA-FINAL.md`](docs/QA-FINAL.md) e [`docs/screenshots/`](docs/screenshots).
 
 ## Estrutura do projeto
 
 ```text
-nexora/
-├── index.html                  # entrada da aplicação e tela de carregamento
-├── src/
-│   ├── vehicle-app.ts          # telas, estado e interações do planejador
-│   ├── vehicle-graph.ts        # construção determinística do mapa de possibilidades
-│   ├── vehicle-loader.ts       # etapas reais de carregamento
-│   ├── vehicle-motion.ts       # animações com GSAP e respeito a movimento reduzido
-│   ├── vehicle-stars.ts        # campo de estrelas opcional com Three.js
-│   ├── vehicle-ui.ts           # menus e controles de interface
-│   ├── planner.ts              # modos dinheiro/horas, perspectivas e formatação
-│   ├── route-steps.ts          # etapas de cada rota e Plan B por assunto
-│   ├── topics.ts               # 10 assuntos, critérios, pesos e perfis de rota
-│   ├── openllm/                # GraphView adaptado do OpenLLM Wiki (licença MIT)
-│   ├── styles.css              # estilos da página e da navegação
-│   └── vehicle.css             # estilos do mapa, painéis e formulário
-├── test/
-│   ├── planner.test.mjs        # testes de cálculo, prazos e determinismo
-│   └── vehicle-graph.test.mjs  # testes do grafo, pesos, rotas e expansões
-├── docs/screenshots/           # capturas usadas neste README
-├── package.json
-├── tsconfig.json
-└── vite.config.ts              # servidor de desenvolvimento em 127.0.0.1:8000
+money-radar-ai/
+├── index.html
+├── src/                     # frontend: landing, wizard, grafo, workspace, estado e estilos
+├── public/                  # favicon, manifest e demo-report.json estático
+├── server/
+│   ├── handler.mjs          # endpoints /api/health, /api/analyze, /api/leads
+│   ├── gemini.mjs           # cliente Gemini, retry e validação
+│   ├── prompts.mjs          # persona e prompt do radar
+│   ├── report-contract.mjs  # normalização do input, snapshot e relatório
+│   ├── env.mjs              # carregamento seguro de .env.local/.env
+│   └── demo-report.json     # exemplo gerado pela IA real
+├── server.mjs               # servidor de produção (dist + API)
+├── scripts/generate-demo.mjs
+├── test/                    # testes de contrato, API e Gemini
+├── qa/                      # plano de QA e suíte Playwright
+├── docs/                    # briefing, design, revisão, monetização e screenshots
+└── vite.config.ts           # plugin da API no dev/preview
 ```
 
-## Licença e créditos
+## Documentação
 
-- O componente **GraphView** em [`src/openllm/`](src/openllm/) vem do OpenLLM Wiki e é distribuído sob licença **MIT**; o aviso original está em [`src/openllm/LICENSE`](src/openllm/LICENSE).
-- O restante do código original do Nexora neste repositório não possui um arquivo de licença próprio. Se você pretende reutilizar o projeto, fale com o autor.
-- Fontes: Space Grotesk, Instrument Serif e JetBrains Mono, empacotadas localmente via Fontsource.
-- Construído por **Gabriel Gomes**.
+- [Briefing de produto e identidade](docs/BRIEFING-MONEY-RADAR.md)
+- [Identidade visual](docs/design/IDENTIDADE-VISUAL.md)
+- [Monetização e retenção](docs/MONETIZACAO-E-RETENCAO.md)
+- [Plano de QA](qa/PLANO-DE-QA.md)
+- [Revisão do revisor](docs/review/REVISAO-01-BACKEND.md)
+
+## Licença
+
+O repositório não possui arquivo de licença próprio; todos os direitos reservados ao autor. As fontes usadas são distribuídas via Fontsource sob suas próprias licenças.
