@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080a14" />
+    <meta
+      name="description"
+      content="Nexora transforma decisões em mapas de possibilidades interativos."
+    />
+    <title>Nexora — mapa de possibilidades</title>
+    <style>
+      .nx-loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#13203a,#05070f 70%);color:#e8eaf6;font:500 13px/1.5 system-ui,sans-serif}
+      .nx-loader-card{width:min(300px,80vw);text-align:center}
+      .nx-loader-mark{width:54px;height:54px;margin:0 auto 16px;border-radius:50%;border:1px solid #3b5a82;display:grid;place-items:center;font-size:22px;color:#abd7ff;box-shadow:0 0 34px #4ba3ff44;animation:nx-orbit 1.6s linear infinite}
+      .nx-loader-bar{height:3px;margin:14px 0 8px;border-radius:9px;background:#1b2740;overflow:hidden}
+      .nx-loader-bar span{display:block;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#68e5ff,#bd9bff,#ffc978);transition:transform .35s}
+      .nx-loader-step{color:#98a2c2;font-size:12px}
+      .nx-loader-tasks{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+      @keyframes nx-orbit{to{box-shadow:0 0 34px #bd9bff55;transform:rotate(360deg)}}
+      @media (prefers-reduced-motion:reduce){.nx-loader-mark{animation:none}.nx-loader-bar span{transition:none}}
+    </style>
+  </head>
+  <body>
+    <div class="nx-loader" id="nx-loader" role="progressbar" aria-label="Carregando Nexora" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-busy="true">
+      <div class="nx-loader-card">
+        <div class="nx-loader-mark" aria-hidden="true">✦</div>
+        <strong>Nexora</strong>
+        <div class="nx-loader-bar"><span></span></div>
+        <p class="nx-loader-step">Iniciando…</p>
+        <ol class="nx-loader-tasks"></ol>
+      </div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/vehicle-app.ts"></script>
+  </body>
+</html>
